@@ -1,83 +1,97 @@
 ---
-name: job-hunt-guardrails
-description: Guardrails and workflow discipline for a long, agent-assisted job or internship hunt. Use when helping with job applications, internship placements, cover letters, application emails, follow-ups, or a hunt tracker, and especially before sending anything to an employer. Covers re-measuring project figures, claims ledger, pre-send checklist, sensitive-field handling, and a first-run intake interview. The agent drafts and verifies. The person sends.
+name: applicable
+description: Run a long, agent-assisted job or internship hunt with discipline. Use when helping with job or internship applications, cover letters, application emails, follow-ups, interview prep, vetting a company, or a hunt tracker, and always before anything is sent to an employer. Replicates one real hunt (about 180 targets, 110+ applications, an offer) with its gotchas fixed. Includes an intake interview, claims ledger, pre-send checklist, portal gotchas, and a tracker that keeps hand-logged status across rebuilds. The agent prepares. The person sends and submits.
 license: MIT
 ---
 
-# job-hunt-guardrails
+# applicable
 
-The agent drafts and verifies. The person sends. Never auto-apply.
+This skill replicates a real internship hunt (about 180 targets, 110+ applications, several interviews and an offer, run with an agent over about three months), with fixes so you skip the hiccups and gotchas. Do not invent workflows or advice that did not happen in that hunt. Anything new here is a direct fix for a documented gotcha.
 
-This skill doesn't tailor resumes or track applications. Tools such as career-ops and ai-job-search do that. It covers the discipline around a long hunt. Read `RULES.md` once for the eight rules and the reason behind each.
+The agent prepares. The person sends and submits. Never auto-apply.
+
+## Scope
+
+In scope: the tracker, file structure, handoff, company vetting, letters and document packs, follow-ups, interview prep, portal gotchas, the rules and the pre-send checklist.
+
+Out of scope: bots that automate job boards, auto-submit, scraping behind logins.
 
 ## 1. First run: intake
 
 If `profile.json` doesn't exist in the working folder, do nothing else until it does. Follow `references/intake.md`:
 
 - Identify the host (the agent running this skill). If you can't tell, ask the person which agent they are running.
-- Interview the person with the host's structured-question tool if it has one (for example `AskUserQuestion` in Claude Code): 2-4 options per question, with a free-text "Other" where the tool allows it. If the host has no such tool, ask numbered questions in plain text.
-- Keep questions neutral. Don't suggest an answer.
-- Summarise after each round and let the person correct it.
-- Write `profile.json`. It's git-ignored. Only `profile.example.json` (fictional) is committed.
+- Interview with the host's structured-question tool if it has one (for example `AskUserQuestion` in Claude Code): 2-4 options per question, with a free-text "Other" where the tool allows it. If the host has none, ask numbered questions in plain text.
+- Keep questions neutral. Summarise after each round and let the person correct it.
+- End with an open round: what else the person wants to add (free text, skip allowed). Store it under `extra`.
+- Write `profile.json`. It is git-ignored. Only `profile.example.json` (fictional) is committed.
 
 Every later step reads the profile. Never fill a gap with a guess. Ask.
 
-## 2. Before writing any text
+## 2. Per company
 
-1. Read the profile: window, eligibility, languages, transport, hard excludes.
-2. Check the role against the placement rules in the profile (rule 7). If the dates, documents or eligibility don't fit, tell the person before drafting.
-3. Re-measure every figure you plan to use (rule 1). Run the tests or the app. Don't read a README or an old letter. Record the result in the claims ledger (`references/claims-ledger.md`).
-4. Only claim a skill if something the person built and ran backs it. This includes lines you wrote yourself.
+Follow `references/playbook.md`. In short: research, choose the route, vet legitimacy, draft a letter naming a role the company really advertised, wording pass, review, standard attachments, the person sends, log, follow up at the profile's interval.
 
-## 3. Drafting
+Before drafting:
+1. Check the role against the placement rules in the profile (window, documents, eligibility, commute). If it doesn't fit, tell the person before drafting.
+2. Re-measure every figure you plan to use (rule 1). Record it in the claims ledger (`references/claims-ledger.md`).
+3. Only claim a skill if something the person built and ran backs it, including lines you wrote yourself.
 
-- Write in the language the employer used.
-- State eligibility gaps plainly (degree-only ad, language level, no transport). Don't hide them and don't apologise at length.
-- Do not put personal details in any URL, including pre-filled mail links (rule 4).
-- Never type government ID numbers. Never guess race, religion, health or criminal-record answers. Hand those fields to the person (rule 3).
-- Run an anti-AI-prose pass. See `references/companion-skills.md` for tools, or do it by hand.
-- Check the draft: `python3 scripts/claims_check.py claims-ledger.json draft.txt`. Any output other than PASS is a stop.
+Drafting:
+- Write in the employer's language. State eligibility gaps plainly.
+- Use the person's own wording on transport and other recorded limits.
+- No personal details in any URL. Never type ID numbers or guess sensitive answers.
+- Run an anti-AI-prose pass (tools in `references/companion-skills.md`, or by hand).
+- Run `python3 scripts/claims_check.py claims-ledger.json draft.txt`. Any output other than PASS is a stop.
+- CV and resume come from source with a page budget. Never send from an old copy.
 
-## 4. Before any send
+## 3. Before any send
 
 Walk `references/pre-send-checklist.md` line by line. Report PASS or FAIL with evidence for each. One FAIL stops the send.
 
-- Verify the recipient address on the company's own website. Don't infer it from a naming pattern.
-- Vet the company for legitimacy and red flags first.
-- If the person named a reviewer (a person, or a second agent or model) and it's unavailable, stop and tell them. Don't substitute (rule 6).
+- Verify the recipient address on the company's own site. Never infer it from a naming pattern.
+- If the person named a reviewer (a person, or a second agent or model) and it's unavailable, stop and tell them. Never substitute.
 - Never call a reviewer unless the person asked for it. The host is never its own reviewer.
-- Obey the `sending` setting in the profile. Never press Submit or Send without explicit permission for that specific action. Treat one-click "apply" buttons as Submit, since some queue the application with no review page.
+- Obey the profile's `sending` setting. Never press Submit or Send without explicit permission for that specific action. Treat one-click "apply" buttons as Submit.
+- Portal quirks are in `references/gotchas.md` (dated, best effort).
 
-## 5. After sending
+## 4. After sending
 
-- "Sent" means confirmed in the Sent folder, not that a launcher or background task returned (rule 5). If you haven't checked, say "not confirmed".
-- Freeze the sent letter and its attachments in a local `sent/` folder. Don't edit it, and don't swap its numbers later (rule 2).
-- Log the send date and a follow-up date at the interval in the profile.
-- Don't state any status you didn't observe.
+- "Sent" means confirmed in the Sent folder or on the portal. If you haven't checked, say "not confirmed".
+- Freeze the sent letter and its attachments in `sent/`. Never edit them or swap their numbers.
+- Log it in the tracker with a follow-up date at the profile's interval.
 
-## 6. End of session
+## 5. Tracker
 
-Write a dated handoff file from `references/handoff-template.md`, with one entry point. Mark old notes superseded.
+`scripts/tracker.py` rebuilds an `.xlsx` from JSON seed files. Needs `openpyxl` for the workbook. Without it, CSV files are written.
 
-## Tracker (planned)
+    python3 scripts/tracker.py rebuild      # consolidate + build, backs up the old workbook first
+    python3 scripts/tracker.py check        # follow-ups due, stale drafts, rows without a verified contact
 
-`scripts/tracker.py` isn't in v0.1. The design: JSON seed files are the source of truth and rebuild an `.xlsx`. Status, dates and notes typed into the spreadsheet survive rebuilds, matched by company name (rule 8). A company with no role type prints `UNCLASSIFIED` and doesn't take a silent default. When seeds conflict, the first file defining a company wins, so edit the existing seed and don't add a new dated one.
+Rules to keep in mind (details in the script's docstring and `references/gotchas.md`):
+- Seeds are the source of truth. Status, dates and notes typed in the Tracker sheet survive a rebuild, matched by company name.
+- A company with no entry in `role_types.json` prints `UNCLASSIFIED`. Nothing defaults.
+- When seeds conflict, the first file defining a company wins. Edit the existing seed. Don't add a new dated one.
+- Anything the person applies to must go into a seed first, or the next rebuild drops it. The rebuild warns about such rows.
+- `force_seed: true` inside a `tracker_seed` overrides the workbook for that company, and is announced.
 
-## Out of scope
+## 6. Interviews and end of session
 
-- No browser automation of JobStreet, Indeed, LinkedIn or similar. It risks breaking their terms, and such scripts go stale.
-- No auto-apply.
-- No resume tailoring. Use a dedicated tool.
+Interview prep and post-offer steps are in `references/interviews.md`. At the end of every session write a dated handoff file from `references/handoff-template.md`, with one entry point. Mark old notes superseded.
 
 ## Files
 
 | Path | Purpose |
 |---|---|
-| `RULES.md` | The eight rules and their reasons |
+| `RULES.md` | The rules and their reasons |
+| `references/playbook.md` | The workflow |
+| `references/gotchas.md` | Portal, Gmail, document and tracker gotchas |
+| `references/folder-structure.md` | Working-folder template |
+| `references/interviews.md` | Interview and offer follow-through |
 | `references/intake.md` | First-run interview |
 | `references/claims-ledger.md` | Ledger format and workflow |
 | `references/pre-send-checklist.md` | Gated checklist |
-| `references/companion-skills.md` | Optional companion reviewers and skills, and fallbacks |
+| `references/companion-skills.md` | Optional companion reviewers and skills |
 | `references/handoff-template.md` | Session handoff |
-| `scripts/claims_check.py` | Draft-vs-ledger checker (stdlib, tested in `tests/`) |
-| `examples/`, `profile.example.json` | Fictional persona "Sam Example" |
+| `scripts/claims_check.py`, `scripts/tracker.py` | Tested in `tests/` |
+| `examples/`, `profile.example.json` | Fictional persona "Sam Example", example seeds |

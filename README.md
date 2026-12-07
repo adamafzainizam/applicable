@@ -1,31 +1,36 @@
-# job-hunt-guardrails
+# applicable
 
-An Agent Skill (SKILL.md format) with guardrails for a long, agent-assisted job or internship hunt. The agent drafts and verifies. The person sends.
+An Agent Skill (SKILL.md format) that replicates a real internship hunt: about 180 targets, 110+ applications, several interviews and an offer, run with an agent over about three months. It adds fixes so you skip the hiccups and gotchas. Nothing in it is invented. The author can only speak to what they lived, and anything new is a direct fix for a documented gotcha.
 
-Tailoring, trackers and Gmail drafts are already covered well by projects like career-ops and ai-job-search. This skill covers what happens over weeks of use: figures going stale in sent letters, "sent" claimed without checking, reviewers silently swapped, and institution-mandated placements with fixed rules.
+Distilled from a real hunt; credited to the repo owner's GitHub account.
+
+The agent prepares. The person sends and submits. It works with any agent that reads agentskills.io-style skills. The agent running the skill is the host, and every other agent is an optional reviewer.
 
 ## What's in it
 
-- `RULES.md`: eight rules, each with a reason.
-- `SKILL.md`: the workflow any agent that reads agentskills.io-style skills can follow, starting with an intake interview that builds a local profile.
+- `RULES.md`: the rules, each with a reason and sometimes a story.
+- `SKILL.md`: the workflow, starting with an intake interview that builds a local profile.
+- `references/`: playbook, gotchas (dated Dec 2026, best effort), folder structure, interviews, claims ledger, pre-send checklist, handoff template, optional companions.
 - `scripts/claims_check.py`: checks a draft against a ledger of measured figures. Stdlib only.
-- `references/`: ledger format, pre-send checklist, intake questions, handoff template, optional companion skills.
-- `examples/`: a fictional persona ("Sam Example") and a draft that fails the check.
+- `scripts/tracker.py`: rebuilds an `.xlsx` tracker from JSON seeds and keeps hand-logged status across rebuilds. Needs `openpyxl` for `.xlsx`, and falls back to CSV without it.
+- `examples/`: fictional persona ("Sam Example"), a draft that fails the check, and example seeds.
 
-## Try the checker
+## Try it
 
-    python3 -m unittest tests/test_claims_check.py
+    python3 -m unittest tests/test_claims_check.py tests/test_tracker.py
     python3 scripts/claims_check.py examples/claims-ledger.example.json examples/draft-letter.example.txt
+    python3 scripts/tracker.py rebuild --seeds examples/seeds --workbook /tmp/demo/tracker.xlsx --profile none
+    python3 scripts/tracker.py check --seeds examples/seeds --workbook /tmp/demo/tracker.xlsx --profile none
 
-The example draft fails on purpose: one figure is stale and one skill has no backing entry.
+The tracker tests are skipped when `openpyxl` isn't installed (`pip install openpyxl`). The example draft fails on purpose. In your own working folder the defaults apply, so `python3 scripts/tracker.py rebuild` reads `research/seeds/` and writes `tracker/tracker.xlsx`.
+
+## Not included
+
+Bots that automate job boards, auto-submit, and scraping behind logins.
 
 ## Privacy
 
-`profile.json`, `claims-ledger.json`, `sent/` and `handoff/` are git-ignored. Only fictional examples are committed. Keep it that way.
-
-## Status
-
-v0.1. The tracker script is designed but not written.
+`profile.json`, `claims-ledger.json`, `research/`, `tracker/`, `sent/` and `handoff/` are git-ignored. Only fictional examples are committed. Keep it that way.
 
 ## Licence
 
