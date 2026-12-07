@@ -14,7 +14,8 @@ This skill doesn't tailor resumes or track applications. Tools such as career-op
 
 If `profile.json` doesn't exist in the working folder, do nothing else until it does. Follow `references/intake.md`:
 
-- Interview the person with `AskUserQuestion` (2-4 options per question, up to 4 questions per call, "Other" is added automatically). If that tool isn't available, ask numbered questions in plain text.
+- Identify the host (the agent running this skill). If you can't tell, ask the person which agent they are running.
+- Interview the person with the host's structured-question tool if it has one (for example `AskUserQuestion` in Claude Code): 2-4 options per question, with a free-text "Other" where the tool allows it. If the host has no such tool, ask numbered questions in plain text.
 - Keep questions neutral. Don't suggest an answer.
 - Summarise after each round and let the person correct it.
 - Write `profile.json`. It's git-ignored. Only `profile.example.json` (fictional) is committed.
@@ -43,8 +44,8 @@ Walk `references/pre-send-checklist.md` line by line. Report PASS or FAIL with e
 
 - Verify the recipient address on the company's own website. Don't infer it from a naming pattern.
 - Vet the company for legitimacy and red flags first.
-- If the person named a reviewer (a person, a second model, Hermes) and it's unavailable, stop and tell them. Don't substitute (rule 6).
-- Never call a reviewer agent unless the person asked for it.
+- If the person named a reviewer (a person, or a second agent or model) and it's unavailable, stop and tell them. Don't substitute (rule 6).
+- Never call a reviewer unless the person asked for it. The host is never its own reviewer.
 - Obey the `sending` setting in the profile. Never press Submit or Send without explicit permission for that specific action. Treat one-click "apply" buttons as Submit, since some queue the application with no review page.
 
 ## 5. After sending
@@ -76,7 +77,7 @@ Write a dated handoff file from `references/handoff-template.md`, with one entry
 | `references/intake.md` | First-run interview |
 | `references/claims-ledger.md` | Ledger format and workflow |
 | `references/pre-send-checklist.md` | Gated checklist |
-| `references/companion-skills.md` | Optional outside skills and agents, and fallbacks |
+| `references/companion-skills.md` | Optional companion reviewers and skills, and fallbacks |
 | `references/handoff-template.md` | Session handoff |
 | `scripts/claims_check.py` | Draft-vs-ledger checker (stdlib, tested in `tests/`) |
 | `examples/`, `profile.example.json` | Fictional persona "Sam Example" |

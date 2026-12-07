@@ -7,14 +7,14 @@ Tailoring, trackers and Gmail drafts are already covered well by projects like c
 ## What's in it
 
 - `RULES.md`: eight rules, each with a reason.
-- `SKILL.md`: the workflow an agent follows, starting with an intake interview that builds a local profile.
+- `SKILL.md`: the workflow any agent that reads agentskills.io-style skills can follow, starting with an intake interview that builds a local profile.
 - `scripts/claims_check.py`: checks a draft against a ledger of measured figures. Stdlib only.
 - `references/`: ledger format, pre-send checklist, intake questions, handoff template, optional companion skills.
 - `examples/`: a fictional persona ("Sam Example") and a draft that fails the check.
 
 ## Try the checker
 
-    python3 -m unittest discover -s tests
+    python3 -m unittest tests/test_claims_check.py
     python3 scripts/claims_check.py examples/claims-ledger.example.json examples/draft-letter.example.txt
 
 The example draft fails on purpose: one figure is stale and one skill has no backing entry.

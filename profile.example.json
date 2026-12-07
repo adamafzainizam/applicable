@@ -12,7 +12,8 @@
   "hard_excludes": {"industries": ["gambling"], "company_types": [], "max_commute_minutes": 60},
   "required_documents": ["CV", "placement agreement form", "cover letter"],
   "sending": "ask_each_time",
-  "named_reviewer": null,
+  "host": "ExampleHost",
+  "reviewers": [],
   "followup_days": 7,
   "sensitive_fields": "hand_to_person",
   "contact": {"email": "sam@example.com"}

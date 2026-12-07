@@ -9,7 +9,7 @@ Walk this before every send, one line at a time. Report PASS or FAIL for each li
 | 3 | Recipient address verified on the company's own site | The page where it appears. A guessed or pattern-based address fails |
 | 4 | Company vetted for legitimacy | What was checked and what was found |
 | 5 | Wording pass done (anti-AI-prose) | Which tool or manual pass was used |
-| 6 | Named reviewer was available and has reviewed | Reviewer name and their verdict. If unavailable, stop and tell the person |
+| 6 | Named reviewer was available and has reviewed | Reviewer and their verdict. If unavailable, stop and tell the person |
 | 7 | Attachments match the standard set in the profile | File names compared with `required_documents` |
 | 8 | No personal details in any URL | The links in the message |
 | 9 | Placement rules checked (window, documents, eligibility, commute) | Role dates against the profile |

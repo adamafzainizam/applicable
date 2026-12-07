@@ -4,9 +4,11 @@ Run this when no `profile.json` exists, before doing anything else. The output i
 
 ## How to ask
 
-Use the `AskUserQuestion` tool: up to 4 questions per call, 2-4 options each, one-line description on every option. The tool adds an "Other" choice, so the person can always type their own answer. Questions must be neutral. Don't recommend an option or word one as the normal choice.
+First identify the host: the agent running this skill. Record it in `host`. If you can't determine it, ask the person which agent they are running.
 
-If the harness has no `AskUserQuestion`, ask the same questions as a plain numbered list and let the person answer by number or in words.
+Use the host's structured-question tool if it has one (for example `AskUserQuestion` in Claude Code): up to 4 questions per call, 2-4 options each, a one-line description on every option, and a free-text "Other" so the person can always type their own answer. Questions must be neutral. Don't recommend an option or word one as the normal choice.
+
+If the host has no such tool, ask the same questions as a plain numbered list and let the person answer by number or in words.
 
 After each round, summarise what you understood in a few lines and ask what to correct. Only then go on.
 
@@ -17,7 +19,7 @@ After each round, summarise what you understood in a few lines and ask what to c
 3. **Pay and timing.** Minimum allowance. Whether unpaid is acceptable. Currency. Duration and fixed window dates.
 4. **Eligibility.** Degree or diploma. Citizenship or visa status. Institution requirements, and which documents the institution requires.
 5. **Languages and limits.** Each language with an honest level. Hard excludes: industries, company types, longest commute.
-6. **Sending and review.** May the agent send email, press Submit, never, or ask each time. Which reviewer, if any, must check wording. Follow-up interval in days. Policy for sensitive fields (default: hand to the person).
+6. **Sending and review.** May the agent send email, press Submit, never, or ask each time. Which companion reviewer(s), if any, must check wording. Build the options from the registry in `companion-skills.md`, minus the host, plus "none" and the free-text Other. Never list the host as an option. Record the answer in `reviewers`. Follow-up interval in days. Policy for sensitive fields (default: hand to the person).
 
 ## Writing the profile
 
