@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 230" width="1200" height="230" role="img" aria-labelledby="t d">
+  <title id="t">The applicable workflow</title>
+  <desc id="d">Six steps: intake, research and vet, draft and check, pre-send checklist, you press send, log and follow up. The agent does steps one to four and six. The person does step five.</desc>
+  <rect width="1200" height="230" rx="14" fill="#14181f"/>
+  <rect x="0.5" y="0.5" width="1199" height="229" rx="13.5" fill="none" stroke="#2a313c"/>
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">
+    <g stroke="#6b7685" stroke-width="1.5" fill="none">
+      <path d="M190 118 H210 M205 113 L211 118 L205 123"/><path d="M382 118 H402 M397 113 L403 118 L397 123"/>
+      <path d="M574 118 H594 M589 113 L595 118 L589 123"/><path d="M766 118 H786 M781 113 L787 118 L781 123"/>
+      <path d="M958 118 H1002 M997 113 L1003 118 L997 123"/>
+    </g>
+    <g fill="#1d232d" stroke="#2f3744">
+      <rect x="28" y="62" width="160" height="112" rx="10"/><rect x="220" y="62" width="160" height="112" rx="10"/>
+      <rect x="412" y="62" width="160" height="112" rx="10"/><rect x="604" y="62" width="160" height="112" rx="10"/>
+      <rect x="1012" y="62" width="160" height="112" rx="10"/>
+    </g>
+    <rect x="796" y="62" width="160" height="112" rx="10" fill="#1c2a22" stroke="#6fcf97" stroke-width="2"/>
+    <g fill="#9aa4b2" font-size="13" letter-spacing="1">
+      <text x="108" y="90">1  INTAKE</text><text x="300" y="90">2  RESEARCH</text><text x="492" y="90">3  DRAFT</text>
+      <text x="684" y="90">4  GATE</text><text x="1092" y="90">6  LOG</text>
+    </g>
+    <text x="876" y="90" font-size="13" letter-spacing="1" fill="#6fcf97">5  YOU</text>
+    <g fill="#f3efe6" font-size="18" font-weight="600">
+      <text x="108" y="124">Profile</text><text x="300" y="124">Vet company</text><text x="492" y="124">Check claims</text>
+      <text x="684" y="124">Checklist</text><text x="876" y="124">Press Send</text><text x="1092" y="124">Follow up</text>
+    </g>
+    <g fill="#9aa4b2" font-size="14">
+      <text x="108" y="150">interview, once</text><text x="300" y="150">verify the address</text><text x="492" y="150">figures re-measured</text>
+      <text x="684" y="150">any FAIL stops it</text><text x="876" y="150" fill="#bfe8cf">confirm in Sent</text><text x="1092" y="150">tracker keeps status</text>
+    </g>
+    <text x="400" y="36" font-size="14" fill="#9aa4b2">The agent prepares  (1 to 4, 6)</text>
+    <text x="876" y="36" font-size="14" fill="#6fcf97">The person submits  (5)</text>
+  </g>
+</svg>

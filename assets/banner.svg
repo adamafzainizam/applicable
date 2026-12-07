@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="t d">
+  <title id="t">applicable</title>
+  <desc id="d">An Agent Skill for a job or internship hunt. The agent prepares. You send. A draft check prints FAIL for a stale figure and an unbacked skill.</desc>
+  <rect width="1200" height="320" rx="14" fill="#14181f"/>
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="13.5" fill="none" stroke="#2a313c"/>
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="64" y="132" font-size="76" font-weight="700" fill="#f3efe6">applicable</text>
+    <text x="66" y="192" font-size="28" fill="#f3efe6">The agent prepares. You send.</text>
+    <text x="66" y="236" font-size="18" fill="#9aa4b2">An Agent Skill for a job or internship hunt, built from a real one:</text>
+    <text x="66" y="262" font-size="18" fill="#9aa4b2">about 180 targets, 110+ applications, an offer.</text>
+  </g>
+  <rect x="656" y="48" width="496" height="224" rx="10" fill="#0c0f14" stroke="#2a313c"/>
+  <circle cx="680" cy="72" r="5" fill="#3a4350"/><circle cx="698" cy="72" r="5" fill="#3a4350"/><circle cx="716" cy="72" r="5" fill="#3a4350"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">
+    <text x="680" y="116" fill="#9aa4b2">$ claims_check.py ledger.json draft.txt</text>
+    <text x="680" y="152" fill="#e8b45a">STALE</text><text x="746" y="152" fill="#f3efe6">active users, measured 54 days ago</text>
+    <text x="680" y="180" fill="#e8b45a">UNBACKED SKILL</text><text x="830" y="180" fill="#f3efe6">Kubernetes has no entry</text>
+    <text x="680" y="222" fill="#ef6f6c" font-weight="700">FAIL</text><text x="738" y="222" fill="#9aa4b2">fix the draft before it goes out</text>
+  </g>
+</svg>
