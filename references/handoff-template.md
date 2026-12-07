@@ -1,6 +1,6 @@
 # Handoff file template
 
-One file per session, named `handoff-YYYY-MM-DD.md`, kept in a local `handoff/` folder (git-ignored). It has one entry point: the first line says what to read first. Mark older notes "superseded by <file>" rather than leaving two files that disagree.
+One note per session, named `Session closure - <D Month YYYY>.md` and kept in `Planning/` (with its generated `.txt` twin). The root entry file gets a "Session closed, <date>: read <this note> first" block above the older ones. The note has one entry point: the first line says what to read first. Mark older notes "superseded by <file>" rather than leaving two files that disagree.
 
 ```
 # Handoff YYYY-MM-DD

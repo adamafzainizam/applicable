@@ -13,16 +13,17 @@ The agent prepares. The person sends and submits. It works with any agent that r
 - `references/`: playbook, gotchas (dated Dec 2026, best effort), folder structure, interviews, claims ledger, pre-send checklist, handoff template, optional companions.
 - `scripts/claims_check.py`: checks a draft against a ledger of measured figures. Stdlib only.
 - `scripts/tracker.py`: rebuilds an `.xlsx` tracker from JSON seeds and keeps hand-logged status across rebuilds. Needs `openpyxl` for `.xlsx`, and falls back to CSV without it.
+- `scripts/scaffold.py`: creates the empty working-folder structure with README stubs, never overwriting. A fix for building it ad hoc.
 - `examples/`: fictional persona ("Sam Example"), a draft that fails the check, and example seeds.
 
 ## Try it
 
-    python3 -m unittest tests/test_claims_check.py tests/test_tracker.py
+    python3 -m unittest tests/test_claims_check.py tests/test_tracker.py tests/test_scaffold.py
     python3 scripts/claims_check.py examples/claims-ledger.example.json examples/draft-letter.example.txt
     python3 scripts/tracker.py rebuild --seeds examples/seeds --workbook /tmp/demo/tracker.xlsx --profile none
     python3 scripts/tracker.py check --seeds examples/seeds --workbook /tmp/demo/tracker.xlsx --profile none
 
-The tracker tests are skipped when `openpyxl` isn't installed (`pip install openpyxl`). The example draft fails on purpose. In your own working folder the defaults apply, so `python3 scripts/tracker.py rebuild` reads `research/seeds/` and writes `tracker/tracker.xlsx`.
+The tracker tests are skipped when `openpyxl` isn't installed (`pip install openpyxl`). The example draft fails on purpose. In your own working folder the defaults apply, so `python3 scripts/tracker.py rebuild` reads `_research/seeds/` and writes `Tracker/tracker.xlsx`.
 
 ## Not included
 
@@ -30,7 +31,7 @@ Bots that automate job boards, auto-submit, and scraping behind logins.
 
 ## Privacy
 
-`profile.json`, `claims-ledger.json`, `research/`, `tracker/`, `sent/` and `handoff/` are git-ignored. Only fictional examples are committed. Keep it that way.
+`profile.json`, `claims-ledger.json`, the working folders (`_research/`, `Tracker/`, `Application Pack/` and the rest), `sent/` and `handoff/` are git-ignored. Only fictional examples are committed. Keep it that way.
 
 ## Licence
 

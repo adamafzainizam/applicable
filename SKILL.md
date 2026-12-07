@@ -1,6 +1,6 @@
 ---
 name: applicable
-description: Run a long, agent-assisted job or internship hunt with discipline. Use when helping with job or internship applications, cover letters, application emails, follow-ups, interview prep, vetting a company, or a hunt tracker, and always before anything is sent to an employer. Replicates one real hunt (about 180 targets, 110+ applications, an offer) with its gotchas fixed. Includes an intake interview, claims ledger, pre-send checklist, portal gotchas, and a tracker that keeps hand-logged status across rebuilds. The agent prepares. The person sends and submits.
+description: Run a long, agent-assisted job or internship hunt with discipline, replicating one real hunt (about 180 targets, an offer) with its gotchas fixed. Use for applications, cover letters, vetting companies, follow-ups, interview prep, a tracker, and always before anything is sent to an employer.
 license: MIT
 ---
 
@@ -25,6 +25,8 @@ If `profile.json` doesn't exist in the working folder, do nothing else until it 
 - Keep questions neutral. Summarise after each round and let the person correct it.
 - End with an open round: what else the person wants to add (free text, skip allowed). Store it under `extra`.
 - Write `profile.json`. It is git-ignored. Only `profile.example.json` (fictional) is committed.
+- Then run `python3 scripts/scaffold.py <target folder>` to create the working structure (`references/folder-structure.md`). It never overwrites. It is a fix for building the structure ad hoc.
+- Keep the root entry file (`AGENTS.md` or the host's equivalent) under about 300 lines and consolidate old closures when it grows. This is a fix, since the original grew very long.
 
 Every later step reads the profile. Never fill a gap with a guess. Ask.
 
@@ -58,7 +60,7 @@ Walk `references/pre-send-checklist.md` line by line. Report PASS or FAIL with e
 ## 4. After sending
 
 - "Sent" means confirmed in the Sent folder or on the portal. If you haven't checked, say "not confirmed".
-- Freeze the sent letter and its attachments in `sent/`. Never edit them or swap their numbers.
+- Freeze the sent letter and its attachments in `sent/` (and the exact text in `Cover Letters/`). Never edit them or swap their numbers.
 - Log it in the tracker with a follow-up date at the profile's interval.
 
 ## 5. Tracker
@@ -68,11 +70,12 @@ Walk `references/pre-send-checklist.md` line by line. Report PASS or FAIL with e
     python3 scripts/tracker.py rebuild      # consolidate + build, backs up the old workbook first
     python3 scripts/tracker.py check        # follow-ups due, stale drafts, rows without a verified contact
 
-Rules to keep in mind (details in the script's docstring and `references/gotchas.md`):
+Rules to keep in mind (defaults: seeds in `_research/seeds/`, workbook in `Tracker/tracker.xlsx`; details in the script's docstring and `references/gotchas.md`):
 - Seeds are the source of truth. Status, dates and notes typed in the Tracker sheet survive a rebuild, matched by company name.
 - A company with no entry in `role_types.json` prints `UNCLASSIFIED`. Nothing defaults.
 - When seeds conflict, the first file defining a company wins. Edit the existing seed. Don't add a new dated one.
 - Anything the person applies to must go into a seed first, or the next rebuild drops it. The rebuild warns about such rows.
+- The Tracker sheet has a "Date drafted" column. It is a fix: without it the "Drafted for more than 7 days" check in `check` has no date to use.
 - `force_seed: true` inside a `tracker_seed` overrides the workbook for that company, and is announced.
 
 ## 6. Interviews and end of session
@@ -93,5 +96,5 @@ Interview prep and post-offer steps are in `references/interviews.md`. At the en
 | `references/pre-send-checklist.md` | Gated checklist |
 | `references/companion-skills.md` | Optional companion reviewers and skills |
 | `references/handoff-template.md` | Session handoff |
-| `scripts/claims_check.py`, `scripts/tracker.py` | Tested in `tests/` |
+| `scripts/claims_check.py`, `scripts/tracker.py`, `scripts/scaffold.py` | Tested in `tests/` |
 | `examples/`, `profile.example.json` | Fictional persona "Sam Example", example seeds |
