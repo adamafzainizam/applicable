@@ -21,6 +21,8 @@ After each round, summarise what you understood in a few lines and ask what to c
 5. **Languages and limits.** Each language with an honest level. Hard excludes: industries, company types, longest commute.
 6. **Sending and review.** May the agent send email, press Submit, never, or ask each time. Which companion reviewer(s), if any, must check wording. Build the options from the registry in `companion-skills.md`, minus the host, plus "none" and the free-text Other. Never list the host as an option. Record the answer in `reviewers`. Follow-up interval in days. Policy for sensitive fields (default: hand to the person).
 
+7. **Anything else.** Ask what else the person wants to add to tailor the search. Free text, with a skip option. Record the answer under `extra` in the profile. Never invent content for this field.
+
 ## Writing the profile
 
-Fields are shown in `profile.example.json`. Check that `.gitignore` lists `profile.json`. Read the file back to the person once and get a yes. If any answer changes later, edit the profile and say so.
+The `tracker` block holds the statuses, role types and region priority that `scripts/tracker.py` uses. Take them from the person's answers, not from a default for one country. Fields are shown in `profile.example.json`. Check that `.gitignore` lists `profile.json`. Read the file back to the person once and get a yes. If any answer changes later, edit the profile and say so.

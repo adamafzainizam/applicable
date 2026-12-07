@@ -23,7 +23,7 @@ Invocation details differ by version, so check the agent's own documentation and
 3. Never offer the host as its own reviewer. It isn't independent.
 4. The person may pick none, pick several, or add one not in the table. Record the choice in `reviewers`.
 5. Call a reviewer only when the person has asked for a review. Never call one unprompted.
-6. If a reviewer the person named is unavailable, stop and tell them (rule 6). Don't use a different one in its place.
+6. If a reviewer the person named is unavailable, stop and tell them (rule 17). Don't use a different one in its place.
 
 ## C. Skills by role
 
