@@ -56,7 +56,7 @@ FILES = {
     "_research/out/README.md": "Raw verified research with source URLs.\n",
     "_research/role_types.json": "{}\n",
     "Tracker/README.md": "The one workbook. Rebuilt with scripts/tracker.py, never hand-edited, except Status, dates and notes typed into the Tracker sheet, which a rebuild preserves.\n",
-    "Tools/README.md": "Tiny utilities, such as a markdown-to-plain-text converter used for the .txt twins. Record any per-file quirks here.\n",
+    "Tools/README.md": "Tiny utilities, such as scripts/md_to_txt.py from the applicable repo, which makes the .txt twin of every markdown note. Trap: the rule character differs per file. Record which one each file uses here and pass it as the third argument, or regenerating rewrites every horizontal rule.\n",
     "sent/README.md": "Frozen copies of what went out. Never silently replace a sent bundle. Build a new one.\n",
 }
 

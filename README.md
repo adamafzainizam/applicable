@@ -14,11 +14,12 @@ The agent prepares. The person sends and submits. It works with any agent that r
 - `scripts/claims_check.py`: checks a draft against a ledger of measured figures. Stdlib only.
 - `scripts/tracker.py`: rebuilds an `.xlsx` tracker from JSON seeds and keeps hand-logged status across rebuilds. Needs `openpyxl` for `.xlsx`, and falls back to CSV without it.
 - `scripts/scaffold.py`: creates the empty working-folder structure with README stubs, never overwriting. A fix for building it ad hoc.
+- `scripts/md_to_txt.py`: makes the plain-text twin of a markdown note.
 - `examples/`: fictional persona ("Sam Example"), a draft that fails the check, and example seeds.
 
 ## Try it
 
-    python3 -m unittest tests/test_claims_check.py tests/test_tracker.py tests/test_scaffold.py
+    python3 -m unittest tests/test_claims_check.py tests/test_tracker.py tests/test_scaffold.py tests/test_md_to_txt.py
     python3 scripts/claims_check.py examples/claims-ledger.example.json examples/draft-letter.example.txt
     python3 scripts/tracker.py rebuild --seeds examples/seeds --workbook /tmp/demo/tracker.xlsx --profile none
     python3 scripts/tracker.py check --seeds examples/seeds --workbook /tmp/demo/tracker.xlsx --profile none

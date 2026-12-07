@@ -94,7 +94,7 @@ Each has a purpose and a reason.
 | `Reference/` | Source-of-truth documents that aren't the person's own: the official programme structure, the school's briefing deck, and `Old CV source (stale)/`. | The stale folder is kept only as history, with a loud warning not to use it. |
 | `_research/` | Working data, never attached. `seeds/` (dated seed files), `out/*.json` (raw verified research with source URLs: posted roles, speculative targets, fallback-region leads, non-software hosts, dated sweeps, `self_applied_<date>.json`, inbox-update files), `role_types.json`, `pruned_<date>.json`, the consolidate and build scripts, small job-board helper scripts, first-wave email draft JSON, a Python virtualenv for the spreadsheet library. | Keeps working data out of the folder you attach from. Seeds are the tracker's source of truth. |
 | `Tracker/` | The one workbook: Directory, Tracker and Read me sheets. | Rebuilt, never hand-edited, except Status, dates and notes typed into the Tracker sheet, which a rebuild preserves. |
-| `Tools/` | Tiny utilities, such as the markdown-to-plain-text converter that makes the `.txt` twins. | The rule character for horizontal rules differs per file, so record it here. |
+| `Tools/` | Tiny utilities, such as the markdown-to-plain-text converter that makes the `.txt` twins. | `scripts/md_to_txt.py` is that converter. The rule character for horizontal rules differs per file, so record it here and pass it as the third argument. Using the wrong one rewrites every horizontal rule in the twin. |
 | Event folders, as needed | For example `Career Fair/` with the photographed flyers. | The flyers are decoded into leads and logged in `_research/`. |
 | Per-offer folders, as needed | For example `Example Co-offer/`: the acceptance, the forms the employer needs, filled copies, and `Blank forms to fill by hand/`. | The blank-forms folder holds forms the person must complete by hand. The agent never pre-fills them. |
 | `sent/` | Frozen copies of what went out. | Rule 2: sent bundles are a record. Build a new bundle, never silently replace one. |
@@ -107,4 +107,5 @@ Each has a purpose and a reason.
 - Final deliverables (PDF) live in one folder, working data in another, notes in a third. Don't mix them.
 - The entry file always says what is current and what is stale, with dates.
 - Date-stamp filenames for anything that will be superseded.
+- Trap: regenerating a `.txt` twin with the wrong rule character rewrites every horizontal rule.
 - Traps: a rebuild that drops workbook-only rows, the first seed winning on duplicates, background tasks reporting done too early.

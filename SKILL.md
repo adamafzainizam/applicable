@@ -96,5 +96,5 @@ Interview prep and post-offer steps are in `references/interviews.md`. At the en
 | `references/pre-send-checklist.md` | Gated checklist |
 | `references/companion-skills.md` | Optional companion reviewers and skills |
 | `references/handoff-template.md` | Session handoff |
-| `scripts/claims_check.py`, `scripts/tracker.py`, `scripts/scaffold.py` | Tested in `tests/` |
+| `scripts/claims_check.py`, `scripts/tracker.py`, `scripts/scaffold.py`, `scripts/md_to_txt.py` | Tested in `tests/` |
 | `examples/`, `profile.example.json` | Fictional persona "Sam Example", example seeds |
