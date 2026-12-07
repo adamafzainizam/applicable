@@ -1,0 +1,57 @@
+import os
+import sys
+import unittest
+from datetime import date
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+from claims_check import check, numbers_in  # noqa: E402
+
+TODAY = date(2026, 3, 1)
+
+
+def ledger(**over):
+    base = {
+        "skill_vocabulary": ["Python", "Rust"],
+        "entries": [
+            {"claim": "test count", "value": "1,204 tests", "measured_on": "2026-02-25",
+             "command_or_source": "pytest -q", "status": "current"},
+            {"claim": "Python", "kind": "skill", "value": "ExampleApp backend",
+             "measured_on": "2026-02-25", "command_or_source": "repo", "status": "current"},
+        ],
+    }
+    base.update(over)
+    return base
+
+
+class ClaimsCheck(unittest.TestCase):
+    def test_clean_draft_passes(self):
+        self.assertEqual(check(ledger(), "I wrote Python with 1204 tests in 2026.", 14, TODAY), [])
+
+    def test_unbacked_number(self):
+        out = check(ledger(), "It has 9000 users.", 14, TODAY)
+        self.assertTrue(any("UNBACKED NUMBER: 9000" in p for p in out))
+
+    def test_unbacked_skill(self):
+        out = check(ledger(), "I know Rust.", 14, TODAY)
+        self.assertTrue(any("UNBACKED SKILL: 'Rust'" in p for p in out))
+
+    def test_stale_entry(self):
+        out = check(ledger(), "1204 tests", 3, TODAY)
+        self.assertTrue(any(p.startswith("STALE") for p in out))
+
+    def test_superseded_entry(self):
+        led = ledger()
+        led["entries"][0]["status"] = "superseded"
+        out = check(led, "1204 tests", 14, TODAY)
+        self.assertTrue(any(p.startswith("STATUS") for p in out))
+
+    def test_years_and_commas(self):
+        self.assertEqual(numbers_in("In 2025, 1,204 tests, 98.5%."), {"1204", "98.5%"})
+
+    def test_ignore_list(self):
+        led = ledger(ignore_numbers=[3])
+        self.assertEqual(check(led, "a 3 month placement", 14, TODAY), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

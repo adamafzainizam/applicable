@@ -1,0 +1,19 @@
+{
+  "_note": "Fictional persona. The real profile.json is git-ignored.",
+  "name": "Sam Example",
+  "target_roles": {"include": ["SOFTWARE", "MIXED"], "exclude": ["sales", "unpaid"]},
+  "location": {"base": "Exampleville", "radius_km": 25, "modes": ["onsite", "hybrid"]},
+  "transport": "public transit only",
+  "pay": {"minimum": 800, "currency": "EUR", "unpaid_ok": false},
+  "window": {"start": "2026-06-01", "end": "2026-11-30", "fixed": true},
+  "eligibility": {"qualification": "diploma", "degree_only_ads": "state the gap honestly",
+                  "work_authorisation": "citizen", "institution_requirements": ["placement agreement form"]},
+  "languages": [{"language": "English", "level": "fluent"}, {"language": "German", "level": "basic"}],
+  "hard_excludes": {"industries": ["gambling"], "company_types": [], "max_commute_minutes": 60},
+  "required_documents": ["CV", "placement agreement form", "cover letter"],
+  "sending": "ask_each_time",
+  "named_reviewer": null,
+  "followup_days": 7,
+  "sensitive_fields": "hand_to_person",
+  "contact": {"email": "sam@example.com"}
+}

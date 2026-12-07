@@ -1,0 +1,19 @@
+{
+  "_note": "Fictional persona. Copy to claims-ledger.json (git-ignored) and fill in your own entries.",
+  "skill_vocabulary": ["Python", "SQL", "Docker", "Rust", "Kubernetes"],
+  "ignore_numbers": [3, 6],
+  "entries": [
+    {"claim": "ExampleApp test count", "value": "412 tests, all passing",
+     "measured_on": "2026-03-01", "command_or_source": "pytest -q in the exampleapp repo",
+     "status": "current"},
+    {"claim": "ExampleApp active users", "value": "35 users",
+     "measured_on": "2026-01-10", "command_or_source": "admin dashboard export",
+     "status": "stale"},
+    {"claim": "Python", "kind": "skill", "value": "ExampleApp backend, 4,200 lines",
+     "measured_on": "2026-03-01", "command_or_source": "wc -l on src/ in the exampleapp repo",
+     "status": "current"},
+    {"claim": "SQL", "kind": "skill", "value": "schema and migrations in ExampleApp",
+     "measured_on": "2026-03-01", "command_or_source": "migrations folder, run against a test database",
+     "status": "current"}
+  ]
+}

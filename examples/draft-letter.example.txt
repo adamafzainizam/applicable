@@ -1,0 +1,7 @@
+Dear Ms Placeholder,
+
+I am a second-year student at Example Polytechnic, looking for a 6 month
+software placement. I wrote the backend of ExampleApp in Python and SQL.
+It has 412 tests, and 35 people use it. I have also used Kubernetes.
+
+Sam Example
