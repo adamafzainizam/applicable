@@ -48,6 +48,20 @@ class ClaimsCheck(unittest.TestCase):
     def test_years_and_commas(self):
         self.assertEqual(numbers_in("In 2025, 1,204 tests, 98.5%."), {"1204", "98.5%"})
 
+    def test_unused_stale_entry_is_not_reported(self):
+        led = ledger()
+        led["entries"].append({"claim": "old users", "value": "35 users",
+                               "measured_on": "2025-01-01", "status": "stale"})
+        self.assertEqual(check(led, "I wrote Python with 1204 tests.", 14, TODAY), [])
+
+    def test_used_stale_entry_is_reported(self):
+        led = ledger()
+        led["entries"].append({"claim": "old users", "value": "35 users",
+                               "measured_on": "2025-01-01", "status": "stale"})
+        out = check(led, "35 users", 14, TODAY)
+        self.assertTrue(any(p.startswith("STALE") for p in out))
+        self.assertTrue(any(p.startswith("STATUS") for p in out))
+
     def test_ignore_list(self):
         led = ledger(ignore_numbers=[3])
         self.assertEqual(check(led, "a 3 month placement", 14, TODAY), [])

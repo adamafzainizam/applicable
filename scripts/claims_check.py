@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Check a draft text file against a claims ledger.
 
-Flags numbers and skill names in the draft that are missing from the ledger,
-entries whose status is not "current", and entries measured more than
---max-days ago. Exit code 0 = clean, 1 = problems found, 2 = bad input.
+Flags numbers and skill names in the draft that are missing from the ledger.
+For ledger entries the draft actually uses, also flags a status that is not
+"current" and a measurement older than --max-days. Exit code 0 = clean, 1 = problems found, 2 = bad input.
 Stdlib only.
 
 Usage:
@@ -39,15 +39,25 @@ def check(ledger, draft, max_days=14, today=None):
     entries = ledger.get("entries", [])
     ignore = {str(n) for n in ledger.get("ignore_numbers", [])}
 
+    draft_nums = numbers_in(draft)
+    low = draft.lower()
+
+    def word_in_draft(term):
+        return re.search(r"(?<!\w)" + re.escape(term.lower()) + r"(?!\w)", low) is not None
+
     backed = set()
     skills = set()
     for e in entries:
         status = e.get("status", "current")
         label = e.get("claim", "?")
-        if e.get("kind") == "skill":
-            skills.add(label.lower())
         nums = numbers_in(str(e.get("value", "")))
         backed |= nums
+        if e.get("kind") == "skill":
+            skills.add(label.lower())
+        # Only entries the draft actually uses can be stale or superseded.
+        used = bool(nums & draft_nums) or word_in_draft(label)
+        if not used:
+            continue
         if status != "current":
             problems.append(f"STATUS: '{label}' is {status}")
         try:
@@ -58,13 +68,11 @@ def check(ledger, draft, max_days=14, today=None):
         if age > max_days:
             problems.append(f"STALE: '{label}' measured {age} days ago (limit {max_days})")
 
-    for n in sorted(numbers_in(draft) - backed - ignore, key=lambda x: (len(x), x)):
+    for n in sorted(draft_nums - backed - ignore, key=lambda x: (len(x), x)):
         problems.append(f"UNBACKED NUMBER: {n} is not in the ledger")
 
-    low = draft.lower()
     for term in ledger.get("skill_vocabulary", []):
-        if re.search(r"(?<!\w)" + re.escape(term.lower()) + r"(?!\w)", low) \
-                and term.lower() not in skills:
+        if word_in_draft(term) and term.lower() not in skills:
             problems.append(f"UNBACKED SKILL: '{term}' is in the draft but has no skill entry")
     return problems
 

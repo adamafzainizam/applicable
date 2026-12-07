@@ -20,7 +20,7 @@ Top-level keys: `entries`, `skill_vocabulary` (skill names to watch for in draft
 1. Before drafting, re-measure each figure you plan to use. Run the command. Update `value` and `measured_on`.
 2. Draft the text.
 3. Run `python3 scripts/claims_check.py claims-ledger.json draft.txt` (`--max-days N`, default 14).
-4. Any line of output is a stop. Fix the draft or re-measure, then run again.
+4. Staleness and status are only reported for entries the draft actually uses: a number from the entry, the entry's name, or a skill it backs appears in the text. Unused old entries stay quiet. `UNBACKED NUMBER` and `UNBACKED SKILL` are always reported. Any line of output is a stop. Fix the draft or re-measure, then run again.
 5. After sending, move the letter to a frozen folder. Never run the checker on it again, and never edit it. If a figure changes later, set the old entry to `superseded` and add a new one.
 
 ## Limits
