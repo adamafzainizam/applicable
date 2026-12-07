@@ -433,8 +433,8 @@ def run(args, out=print):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("command", choices=["consolidate", "build", "rebuild", "check"])
-    p.add_argument("--seeds", default="research/seeds")
-    p.add_argument("--workbook", default="tracker/tracker.xlsx")
+    p.add_argument("--seeds", default="_research/seeds")
+    p.add_argument("--workbook", default="Tracker/tracker.xlsx")
     p.add_argument("--merged", help="default: merged_rows.json next to the workbook")
     p.add_argument("--backups", help="default: backups/ next to the workbook")
     p.add_argument("--profile", default="profile.json")
