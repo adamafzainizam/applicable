@@ -1,0 +1,10 @@
+# Personal data stays local. Only the *.example.* files ship.
+profile.json
+profile.local.json
+claims-ledger.json
+*.local.json
+*.xlsx
+sent/
+handoff/
+__pycache__/
+*.pyc
