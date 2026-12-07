@@ -1,6 +1,6 @@
 ---
 name: applicable
-description: Run a long, agent-assisted job or internship hunt with discipline, replicating one real hunt (about 180 targets, an offer) with its gotchas fixed. Use for applications, cover letters, vetting companies, follow-ups, interview prep, a tracker, and always before anything is sent to an employer.
+description: Use when the user wants help finding, applying for, or following up on a job or internship placement: choosing roles, writing or checking cover letters and application emails, tracking applications, preparing for interviews, or before anything is sent to an employer. It replicates one real hunt (about 180 targets, an offer) with its gotchas fixed. The agent prepares and the person sends.
 license: MIT
 ---
 

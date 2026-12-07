@@ -20,14 +20,38 @@ from datetime import date
 NUM_RE = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?%?")
 
 
+MONTH = (r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|"
+         r"aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)")
+BEFORE_MONTH = re.compile(r"\b" + MONTH + r"\.?\s+(?:the\s+)?$", re.I)
+AFTER_MONTH = re.compile(r"(?:st|nd|rd|th)?\s*(?:of\s+)?" + MONTH + r"\b", re.I)
+ORDINAL = re.compile(r"(?:st|nd|rd|th)\b", re.I)
+YEAR_WORD = re.compile(r"\b(?:in|since|from|until|till|during|of)\s+$", re.I)
+YEAR_RANGE = re.compile(r"(?:19|20)\d\d\s*[-\u2013]\s*$")
+YEAR_RANGE_AFTER = re.compile(r"\s*[-\u2013]\s*(?:19|20)\d\d\b")
+ISO_DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
+
+
 def numbers_in(text):
-    """Return the set of normalised numbers in text (commas removed, years skipped)."""
+    """Return the set of normalised numbers in text (commas removed).
+
+    Dates are not claims and are skipped: ISO dates, day numbers next to a month
+    name, ordinals, and a 4-digit 19xx/20xx year that has date context (a month
+    name, "in", "since", "class of", a range). A number written with a comma is
+    never a year. A bare "2000 users" is still checked.
+    """
+    text = ISO_DATE.sub(" ", text)
     found = set()
     for m in NUM_RE.finditer(text):
         raw = m.group(0).rstrip(",")
         norm = raw.replace(",", "")
-        if re.fullmatch(r"(19|20)\d\d", norm):
-            continue
+        before, after = text[:m.start()], text[m.end():]
+        if "," not in raw and re.fullmatch(r"\d{1,2}", norm) and int(norm) <= 31:
+            if ORDINAL.match(after) or BEFORE_MONTH.search(before) or AFTER_MONTH.match(after):
+                continue
+        if "," not in raw and re.fullmatch(r"(?:19|20)\d\d", norm):
+            if (BEFORE_MONTH.search(before) or YEAR_WORD.search(before)
+                    or YEAR_RANGE.search(before) or YEAR_RANGE_AFTER.match(after) or AFTER_MONTH.match(after.lstrip())):
+                continue
         found.add(norm)
     return found
 
