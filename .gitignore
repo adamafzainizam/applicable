@@ -8,3 +8,7 @@ sent/
 handoff/
 __pycache__/
 *.pyc
+research/
+tracker/
+merged_rows.json
+backups/

@@ -1,0 +1,9 @@
+[
+  {"name": "Delta Helpdesk Co", "region": "Exampleville", "area": "IT support",
+   "website": "https://delta.example.com", "hr_email": "jobs@delta.example.com",
+   "verified": true, "route": "posted",
+   "tracker_seed": {"Status": "Sent", "Date sent": "2026-03-04", "Follow-up due": "2026-03-18",
+                    "Result / notes": "Applied by form before the tracker existed"}},
+  {"name": "Alpha Software", "hr_email": "other@alpha.example.com",
+   "notes": "Duplicate of the first Alpha entry; the first file wins and this note is folded in"}
+]

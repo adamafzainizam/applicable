@@ -1,0 +1,5 @@
+{
+  "Alpha Software Ltd": {"type": "SOFTWARE", "note": "Real coding from week one"},
+  "Beta Systems Inc": {"type": "MIXED", "note": "Firmware plus some test tooling"},
+  "Delta Helpdesk Co": {"type": "HOLD", "note": "General IT, held back unless the pipeline runs dry"}
+}

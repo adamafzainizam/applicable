@@ -1,0 +1,16 @@
+[
+  {"name": "Alpha Software Ltd", "region": "Exampleville", "area": "Web apps",
+   "what_they_do": "Builds web apps for retailers", "why_relevant": "Advertises a software placement",
+   "website": "https://alpha.example.com", "careers_url": "https://alpha.example.com/careers",
+   "hr_email": "careers@alpha.example.com", "verified": true, "route": "posted",
+   "job_links": ["https://alpha.example.com/careers/placement"], "notes": "Ad lists a 6 month window"},
+  {"name": "Beta Systems Inc", "region": "Exampleville", "area": "Embedded",
+   "what_they_do": "Firmware for sensors", "why_relevant": "Mixed software and hardware role",
+   "website": "https://beta.example.com", "enquiry_email": "hello@beta.example.com",
+   "verified": true, "route": "speculative"},
+  {"name": "E-Gamma", "region": "Nearby Town", "area": "Support tools",
+   "website": "https://gamma.example.com", "apply_via": "https://gamma.example.com/apply",
+   "verified": false, "route": "posted"},
+  {"name": "Expired Partners", "region": "Nearby Town", "route": "posted",
+   "website": "https://expired.example.com", "notes": "Ad closed"}
+]
