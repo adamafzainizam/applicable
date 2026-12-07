@@ -165,6 +165,39 @@ class TrackerTests(unittest.TestCase):
         self.assertTrue(any(l.startswith("NO VERIFIED CONTACT: Beta Inc") for l in self.out))
 
 
+@unittest.skipUnless(openpyxl, "openpyxl not installed")
+class CustomStatusTests(unittest.TestCase):
+    def test_check_and_carry_over_use_the_profile_statuses(self):
+        with tempfile.TemporaryDirectory() as root:
+            seeds = os.path.join(root, "seeds")
+            os.makedirs(seeds)
+            with open(os.path.join(seeds, "a.json"), "w") as f:
+                json.dump([seed("Alpha Ltd")], f)
+            prof = os.path.join(root, "profile.json")
+            with open(prof, "w") as f:
+                json.dump({"tracker": {"statuses": ["Idea", "Applied", "Done"],
+                                       "sent_status": "Applied"}}, f)
+            wb = os.path.join(root, "t", "t.xlsx")
+            out = []
+            a = Namespace(command="rebuild", seeds=seeds, workbook=wb, merged=None,
+                          backups=None, profile=prof)
+            tracker.run(a, out=out.append)
+            book = openpyxl.load_workbook(wb)
+            ws = book["Tracker"]
+            head = [c.value for c in ws[1]]
+            row = list(ws.iter_rows(min_row=2))[0]
+            row[head.index("Status")].value = "Applied"
+            row[head.index("Follow-up due")].value = "2020-01-01"
+            book.save(wb)
+            out.clear()
+            tracker.run(a, out=out.append)
+            self.assertTrue(any("carried-over=1" in l for l in out))
+            out.clear()
+            a.command = "check"
+            tracker.run(a, out=out.append)
+            self.assertTrue(any(l.startswith("FOLLOW-UP DUE: Alpha Ltd") for l in out))
+
+
 class PureTests(unittest.TestCase):
     def test_first_key(self):
         self.assertEqual(tracker.first_key("Alpha Software Sdn Bhd"), "alpha")

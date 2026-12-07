@@ -84,8 +84,14 @@ def find_support(seeds_dir, pattern_name):
 def load_profile_settings(profile_path):
     prof = load_json(profile_path, {}) if profile_path else {}
     t = prof.get("tracker", {}) if isinstance(prof, dict) else {}
+    statuses = t.get("statuses") or DEFAULT_STATUSES
     return {
-        "statuses": t.get("statuses") or DEFAULT_STATUSES,
+        "statuses": statuses,
+        # The first status means "not worked yet". The names below are what
+        # `check` looks for, so a custom status list keeps working.
+        "not_started": statuses[0],
+        "sent_status": t.get("sent_status", "Sent"),
+        "drafted_status": t.get("drafted_status", "Drafted"),
         "role_types": t.get("role_types") or DEFAULT_ROLE_TYPES,
         "region_priority": t.get("region_priority") or [],
     }
@@ -188,7 +194,7 @@ def fold(base, later):
 
 
 # ------------------------------------------------------------ read workbook
-def read_logged(workbook, out=print):
+def read_logged(workbook, out=print, not_started="Not started"):
     """Read hand-logged rows from the Tracker sheet BY HEADER NAME.
 
     Returns {company: {field: value}} for rows that were actually worked.
@@ -201,7 +207,7 @@ def read_logged(workbook, out=print):
             continue
         vals = {h: to_iso(rec.get(h)) for h in LOGGED}
         status = vals["Status"]
-        if (status and status != "Not started") or any(
+        if (status and status != not_started) or any(
                 vals[h] for h in LOGGED if h != "Status"):
             worked[name] = vals
     return worked
@@ -344,6 +350,9 @@ def build(rows, state, workbook, settings):
     for line in README_LINES:
         wr.append([line])
     wr.column_dimensions["A"].width = 110
+    for row in wr.iter_rows():
+        for cell in row:
+            cell.alignment = openpyxl.styles.Alignment(wrap_text=True, vertical="top")
     wb.save(workbook)
     return workbook
 
@@ -372,19 +381,20 @@ README_LINES = [
 
 
 # ------------------------------------------------------------------ check
-def check(workbook, merged_path, today=None, out=print):
+def check(workbook, merged_path, today=None, out=print, settings=None):
+    settings = settings or load_profile_settings(None)
     today = today or date.today()
     table = read_tracker_table(workbook)
     merged = {r["name"]: r for r in (load_json(merged_path, []) or [])}
     found = 0
     for rec in table:
         name, status = to_iso(rec.get("Company")), to_iso(rec.get("Status"))
-        if status == "Sent":
+        if status == settings["sent_status"]:
             due = parse_date(rec.get("Follow-up due"))
             if due and due <= today:
                 out(f"FOLLOW-UP DUE: {name} (due {due.isoformat()})")
                 found += 1
-        elif status == "Drafted":
+        elif status == settings["drafted_status"]:
             d = parse_date(rec.get("Date drafted"))
             if d and (today - d).days > 7:
                 out(f"STALE DRAFT: {name} drafted {(today - d).days} days ago")
@@ -412,7 +422,7 @@ def run(args, out=print):
     if cmd in ("build", "rebuild"):
         if rows is None:
             rows = load_json(merged_path, [])
-        worked = read_logged(args.workbook, out)
+        worked = read_logged(args.workbook, out, settings["not_started"])
         state, s2 = apply_state(rows, worked, out)
         bk = backup(args.workbook, args.backups or os.path.join(
             os.path.dirname(os.path.abspath(args.workbook)), "backups"))
@@ -422,7 +432,7 @@ def run(args, out=print):
         out(f"wrote {written}")
         stats.update(s2, rows=len(rows))
     if cmd == "check":
-        return 1 if check(args.workbook, merged_path, out=out) else 0
+        return 1 if check(args.workbook, merged_path, out=out, settings=settings) else 0
     if stats:
         out("rows={rows} carried-over={carried} seeded={seeded} force-seeded={force_seeded} "
             "UNCLASSIFIED={unclassified} pruned={pruned}".format(

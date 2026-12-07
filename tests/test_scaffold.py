@@ -15,7 +15,7 @@ class ScaffoldTests(unittest.TestCase):
             for rel in ("AGENTS.md", "Application Pack/Email Copies/README.md",
                         "Application Pack/_source/letters/README.md",
                         "Certificates/README.md", "_research/seeds/README.md",
-                        "Tracker/README.md", "Planning/README.md"):
+                        "Tracker/README.md", "Planning/README.md", ".gitignore"):
                 self.assertTrue(os.path.exists(os.path.join(d, *rel.split("/"))), rel)
 
     def test_does_not_overwrite(self):

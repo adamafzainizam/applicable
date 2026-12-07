@@ -39,6 +39,7 @@ STANDING RULE: always use the latest CV and resume from `Application Pack/`.
 """
 
 FILES = {
+    ".gitignore": "# Everything in a hunt folder is personal data. If you ever run git here, nothing is tracked by default.\n*\n!.gitignore\n",
     "AGENTS.md": ENTRY,
     "Application Pack/README.md": "Attachments only, as PDF. Every file ends with ' - <Full Name>.pdf'. Nothing else lives here, so attaching is always straight from this folder.\n",
     "Application Pack/Email Copies/README.md": "Smaller (about 150 dpi) copies of the scanned school documents, same filenames, for email. Originals stay one level up for printing.\n",

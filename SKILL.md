@@ -24,8 +24,8 @@ If `profile.json` doesn't exist in the working folder, do nothing else until it 
 - Interview with the host's structured-question tool if it has one (for example `AskUserQuestion` in Claude Code): 2-4 options per question, with a free-text "Other" where the tool allows it. If the host has none, ask numbered questions in plain text.
 - Keep questions neutral. Summarise after each round and let the person correct it.
 - End with an open round: what else the person wants to add (free text, skip allowed). Store it under `extra`.
-- Write `profile.json`. It is git-ignored. Only `profile.example.json` (fictional) is committed.
-- Then run `python3 scripts/scaffold.py <target folder>` to create the working structure (`references/folder-structure.md`). It never overwrites. It is a fix for building the structure ad hoc.
+- Run `python3 scripts/scaffold.py <target folder>` to create the working structure (`references/folder-structure.md`). It never overwrites. It is a fix for building the structure ad hoc.
+- Write `profile.json` in the root of that folder, next to `AGENTS.md`. The scaffold gives the folder its own `.gitignore`. In this repo `profile.json` is ignored too, and only `profile.example.json` (fictional) is committed.
 - Keep the root entry file (`AGENTS.md` or the host's equivalent) under about 300 lines and consolidate old closures when it grows. This is a fix, since the original grew very long.
 
 Every later step reads the profile. Never fill a gap with a guess. Ask.

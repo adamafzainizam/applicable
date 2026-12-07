@@ -90,6 +90,8 @@
       "Exampleville",
       "Nearby Town",
       "Remote"
-    ]
+    ],
+    "sent_status": "Sent",
+    "drafted_status": "Drafted"
   }
 }

@@ -62,11 +62,15 @@ Other agents can act as optional reviewers of a draft. You choose them at intake
 
 ## Known limits
 
-- Only a fictional persona has been tested. No outside user has tried it yet, and the install route hasn't been checked from a clean machine.
+- Only a fictional persona has been tested. No outside user has tried it yet.
 - `claims_check.py` matches text, not meaning, so it can miss a paraphrased number.
 - Portal gotchas were last checked in December 2026 and will go stale. If one has, open an issue with the portal name and the date.
-- The tracker and scaffold have unit tests but haven't been driven through a full agent session.
+- The intake, draft check and scaffold have been run through a headless agent session, and the tracker workbook has been opened in LibreOffice. Real-world use will turn up more.
 - Out of scope by design: bots that automate job boards, auto-submit, and scraping behind logins.
+
+## Contributing
+
+Issues and pull requests are welcome. Stale portal gotchas, bugs in the scripts, and fixes for problems you hit in your own hunt are the most useful. The skill is distilled from a real hunt, so new advice should come from something someone actually lived.
 
 ## Privacy
 
@@ -78,7 +82,7 @@ Other agents can act as optional reviewers of a draft. You choose them at intake
     python3 scripts/tracker.py rebuild --seeds examples/seeds --workbook /tmp/demo/tracker.xlsx --profile none
     python3 scripts/tracker.py check --seeds examples/seeds --workbook /tmp/demo/tracker.xlsx --profile none
 
-11 of the 31 tests are skipped without `openpyxl`. `/tmp/demo` assumes Linux or macOS. In your own working folder the defaults apply: `python3 scripts/tracker.py rebuild` reads `_research/seeds/` and writes `Tracker/tracker.xlsx`.
+12 of the 32 tests are skipped without `openpyxl`. `/tmp/demo` assumes Linux or macOS. In your own working folder the defaults apply: `python3 scripts/tracker.py rebuild` reads `_research/seeds/` and writes `Tracker/tracker.xlsx`.
 
 ## Licence
 
